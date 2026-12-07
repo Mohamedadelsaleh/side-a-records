@@ -7,6 +7,7 @@
 <meta name="description" content="A small second-hand record shop. Twelve records a week, each graded by hand, free post over £50.">
 <meta name="theme-color" content="#f4efe6">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/work-strip.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -62,6 +63,12 @@
 </section>
 
 </main>
+<section class="ws-band" aria-labelledby="ws-band-title">
+  <div class="wrap">
+    <div data-work-strip="shop" data-work-self="sidea"></div>
+  </div>
+</section>
+
 <footer class="ftr"><div class="wrap">
   <div class="ftr-grid">
     <div>
@@ -89,6 +96,16 @@
 </div></footer>
 <div data-toast role="status" aria-live="polite"></div>
 <script src="assets/data.js"></script>
+<script>
+window.WorkStripConfig = { shop: {
+  kicker: "about this build",
+  title: "A demo shop, built by Mohamed Adel",
+  sub: "Side A Records is a portfolio piece: nothing is charged and nothing is posted. The rest of the work is one tap away.",
+  label: "More of my work"
+}};
+</script>
+<script src="assets/work-data.js"></script>
+<script src="assets/work-strip.js"></script>
 <script src="assets/app.js"></script>
 
 </body>

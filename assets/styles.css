@@ -245,3 +245,16 @@ main{flex:1}
   .ftr-grid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- more of the work (shared component, shop styling) ---- */
+.ws-band{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(40px,6vw,72px) 0}
+.ws-band .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.ws-band .ws{
+  --ws-ink:var(--ink); --ws-dim:var(--ink-2); --ws-line:var(--line);
+  --ws-accent:var(--accent); --ws-bg-on:var(--paper); --ws-radius:4px; --ws-gap:20px;
+  --ws-font:"Inter",system-ui,sans-serif;
+}
+.ws-band .ws-kicker{color:var(--accent);font-weight:600}
+.ws-band .ws-title{font-family:"Archivo",system-ui,sans-serif;font-weight:800;text-transform:none}
+.ws-band .ws-shot{box-shadow:var(--shadow)}
+.ws-band .ws-page.is-current{background:var(--ink);color:var(--paper);border-color:var(--ink)}

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout &middot; Side A Records</title>
+<meta name="description" content="Checkout: delivery details and payment for the records in your cart.">
+<meta name="theme-color" content="#f4efe6">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap hdr-in">
+  <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Side A Records</a>
+  <nav class="nav" id="nav" data-nav aria-label="Main"><a href="shop.html" aria-current="page">Shop</a><a href="orders.html">Orders</a><a href="account.html">Account</a></nav>
+  <button class="menu-btn" data-menu aria-expanded="false" aria-controls="nav">Menu</button>
+  <a class="cart-link" href="cart.html">Cart <span data-cart-count>0</span></a>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <div class="crumbs"><a href="cart.html">Cart</a><span>/</span><span>Checkout</span></div>
+  <h1 style="font-size:clamp(1.9rem,4.4vw,2.7rem);margin:14px 0 20px">Checkout</h1>
+  <ol class="steps" aria-label="Checkout progress">
+    <li data-on="true"><b>1</b> Cart</li>
+    <li data-on="true"><b>2</b> Details</li>
+    <li data-on="true"><b>3</b> Payment</li>
+  </ol>
+  <form class="page" id="co" novalidate>
+    <div>
+      <div class="panel">
+        <fieldset>
+          <legend>Who is it for</legend>
+          <div class="form">
+            <div class="f2">
+              <div class="field"><label class="fl" for="name">Full name</label>
+                <input id="name" name="name" autocomplete="name" required>
+                <p class="err">Add the name for the parcel.</p></div>
+              <div class="field"><label class="fl" for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+                <p class="err">We need an email that looks right.</p></div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      <div class="panel">
+        <fieldset>
+          <legend>Where it goes</legend>
+          <div class="form">
+            <div class="field"><label class="fl" for="addr1">Address</label>
+              <input id="addr1" name="addr1" autocomplete="address-line1" required placeholder="Street and number">
+              <p class="err">Add a street address.</p></div>
+            <div class="field"><label class="fl" for="addr2">Flat, unit, building <span class="muted">(optional)</span></label>
+              <input id="addr2" name="addr2" autocomplete="address-line2"></div>
+            <div class="f3">
+              <div class="field"><label class="fl" for="city">City</label>
+                <input id="city" name="city" autocomplete="address-level2" required>
+                <p class="err">Add a city.</p></div>
+              <div class="field"><label class="fl" for="postcode">Postcode</label>
+                <input id="postcode" name="postcode" autocomplete="postal-code" required>
+                <p class="err">Add a postcode.</p></div>
+              <div class="field"><label class="fl" for="country">Country</label>
+                <select id="country" name="country">
+                  <option>United Kingdom</option><option>Ireland</option><option>France</option>
+                  <option>Germany</option><option>Netherlands</option><option>Spain</option>
+                  <option>Egypt</option><option>United States</option>
+                </select></div>
+            </div>
+            <p class="hint">Standard post, 2 to 4 working days. Free over &pound;50, otherwise &pound;4.95.</p>
+          </div>
+        </fieldset>
+      </div>
+      <div class="panel">
+        <fieldset>
+          <legend>How you pay</legend>
+          <div class="pay">
+            <label><input type="radio" name="pay" value="card" checked>
+              <span><span class="pl">Card</span><br><span class="ps">Visa, Mastercard, Amex</span></span></label>
+            <label><input type="radio" name="pay" value="collect">
+              <span><span class="pl">Reserve and pay in the shop</span><br><span class="ps">We hold it for 7 days, Thursday to Sunday</span></span></label>
+          </div>
+          <div id="cardbox" class="form" style="margin-top:16px">
+            <div class="field"><label class="fl" for="cardnum">Card number</label>
+              <input id="cardnum" name="cardnum" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242">
+              <p class="err">That card number is not 16 digits.</p></div>
+            <div class="f2">
+              <div class="field"><label class="fl" for="exp">Expiry</label>
+                <input id="exp" name="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY">
+                <p class="err">Use MM/YY.</p></div>
+              <div class="field"><label class="fl" for="cvc">Security code</label>
+                <input id="cvc" name="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123">
+                <p class="err">Three or four digits.</p></div>
+            </div>
+            <p class="notice">This is a demo shop. Nothing is charged and no card details leave this page.</p>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+    <aside>
+      <div class="panel">
+        <div class="panel-h"><h2 style="font-size:1.15rem">Your order</h2><a class="small link" href="cart.html">Edit</a></div>
+        <div id="olines" class="small"></div>
+        <div class="totals" id="ototals" style="margin-top:14px"></div>
+        <button class="btn btn-accent btn-wide" type="submit" id="place" style="margin-top:16px">Place order</button>
+        <p class="hint">By placing the order you agree to the 14 day return policy. This demo takes no money.</p>
+      </div>
+    </aside>
+  </form>
+</div>
+
+</main>
+<footer class="ftr"><div class="wrap">
+  <div class="ftr-grid">
+    <div>
+      <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Side A Records</a>
+      <p class="small muted" style="margin-top:12px;max-width:32ch">Second-hand records, graded by hand and posted from a shop on the coast. Open Thursday to Sunday, 11 till 6.</p>
+    </div>
+    <div><h4>Shop</h4><ul>
+      <li><a href="shop.html">All records</a></li>
+      <li><a href="shop.html?genre=Jazz">Jazz</a></li>
+      <li><a href="shop.html?genre=Electronic">Electronic</a></li>
+      <li><a href="shop.html?sort=price-asc">Cheapest first</a></li>
+    </ul></div>
+    <div><h4>Orders</h4><ul>
+      <li><a href="cart.html">Your cart</a></li>
+      <li><a href="orders.html">Order history</a></li>
+      <li><a href="account.html">Account</a></li>
+    </ul></div>
+    <div><h4>Shop info</h4><ul>
+      <li>Grading: NM, VG+, VG</li>
+      <li>Returns within 14 days</li>
+      <li>Free post over £50</li>
+    </ul></div>
+  </div>
+  <div class="ftr-bot"><span>&copy; <span data-year>2026</span> Side A Records. A demo shop: no real orders are taken and no card is charged.</span><span>Made in Cairo</span></div>
+</div></footer>
+<div data-toast role="status" aria-live="polite"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+
+(function () {
+  var form = document.getElementById('co'), olines = document.getElementById('olines'),
+      ototals = document.getElementById('ototals'), place = document.getElementById('place'),
+      cardbox = document.getElementById('cardbox');
+
+  var lines = Store.lines();
+  if (!lines.length) {
+    document.querySelector('.page').outerHTML =
+      '<div class="empty-state"><h2>There is nothing to check out</h2>' +
+      '<p class="small muted" style="margin:10px 0 18px">Add a record first and come back.</p>' +
+      '<a class="btn" href="shop.html">Browse records</a></div>';
+    return;
+  }
+  olines.innerHTML = lines.map(function (l) {
+    return '<div class="order-line"><span>' + l.qty + ' &times; ' + esc(l.record.title) + '</span><span>' + Store.money(l.line) + '</span></div>';
+  }).join('');
+  function drawTotals() {
+    var t = Store.totals();
+    ototals.innerHTML =
+      '<div><span>Subtotal</span><span>' + Store.money(t.subtotal) + '</span></div>' +
+      (t.discount ? '<div class="save"><span>Discount</span><span>&minus;' + Store.money(t.discount) + '</span></div>' : '') +
+      '<div><span>Postage</span><span>' + (t.shipping === 0 ? 'Free' : Store.money(t.shipping)) + '</span></div>' +
+      '<div class="grand"><span>Total</span><span>' + Store.money(t.total) + '</span></div>';
+    place.textContent = 'Place order · ' + Store.money(t.total);
+  }
+  drawTotals();
+
+  var u = Store.user();
+  if (u) { document.getElementById('email').value = u.email; document.getElementById('name').value = u.name || ''; }
+  var last = Store.orders()[0];
+  if (last && last.details) {
+    ['name','addr1','addr2','city','postcode'].forEach(function (k) {
+      if (last.details[k]) document.getElementById(k).value = last.details[k];
+    });
+    if (last.details.country) document.getElementById('country').value = last.details.country;
+  }
+
+  // an error clears the moment the field is edited, so a filled form never sits there looking wrong
+  form.addEventListener('input', function (e) {
+    var f = e.target.closest ? e.target.closest('.field') : null;
+    if (f) f.classList.remove('bad');
+  });
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'pay') {
+      var card = form.querySelector('input[name=pay]:checked').value === 'card';
+      cardbox.hidden = !card;
+    }
+  });
+
+  function bad(id, on) {
+    var el = document.getElementById(id);
+    if (el) el.closest('.field').classList.toggle('bad', on);
+    return on;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var problems = 0;
+    problems += bad('name', v('name').length < 2);
+    problems += bad('email', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')));
+    problems += bad('addr1', v('addr1').length < 4);
+    problems += bad('city', v('city').length < 2);
+    problems += bad('postcode', v('postcode').length < 3);
+    var pay = form.querySelector('input[name=pay]:checked').value;
+    if (pay === 'card') {
+      var digits = v('cardnum').replace(/\s+/g, '');
+      problems += bad('cardnum', !/^\d{15,16}$/.test(digits));
+      problems += bad('exp', !/^(0[1-9]|1[0-2])\/\d{2}$/.test(v('exp')));
+      problems += bad('cvc', !/^\d{3,4}$/.test(v('cvc')));
+    }
+    if (problems) {
+      var first = form.querySelector('.field.bad input');
+      if (first) first.focus();
+      return;
+    }
+    place.disabled = true;
+    place.textContent = 'Placing order…';
+    var details = { name: v('name'), email: v('email'), addr1: v('addr1'), addr2: v('addr2'),
+      city: v('city'), postcode: v('postcode'), country: v('country'), pay: pay };
+    var order = Store.placeOrder(details);
+    if (!Store.user()) Store.signIn(details.email, details.name);
+    location.href = 'orders.html?new=' + encodeURIComponent(order.id);
+  });
+})();
+
+</script>
+</body>
+</html>

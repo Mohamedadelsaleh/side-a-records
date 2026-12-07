@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record &middot; Side A Records</title>
+<meta name="description" content="A single second-hand record: condition, tracklist and price.">
+<meta name="theme-color" content="#f4efe6">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap hdr-in">
+  <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Side A Records</a>
+  <nav class="nav" id="nav" data-nav aria-label="Main"><a href="shop.html" aria-current="page">Shop</a><a href="orders.html">Orders</a><a href="account.html">Account</a></nav>
+  <button class="menu-btn" data-menu aria-expanded="false" aria-controls="nav">Menu</button>
+  <a class="cart-link" href="cart.html">Cart <span data-cart-count>0</span></a>
+</div></header>
+<main id="main">
+
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="shop.html">Records</a><span>/</span><span id="crumb">Record</span></nav></div>
+<div class="wrap"><div class="product" id="p">
+  <div class="cover" style="background:#ded6c7"></div>
+  <div><h1 style="font-size:1.6rem">Loading record&hellip;</h1></div>
+</div></div>
+<noscript><div class="wrap"><div class="empty-state"><h3>This page needs JavaScript</h3><p class="small muted">The record details and the cart are drawn in the browser. You can still browse the <a class="link" href="shop.html">full list of records</a>.</p></div></div></noscript>
+<section class="wrap" style="padding-bottom:clamp(40px,6vw,72px)">
+  <h2 style="margin-bottom:6px">Also in the racks</h2>
+  <div class="grid" id="related"></div>
+</section>
+
+</main>
+<footer class="ftr"><div class="wrap">
+  <div class="ftr-grid">
+    <div>
+      <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Side A Records</a>
+      <p class="small muted" style="margin-top:12px;max-width:32ch">Second-hand records, graded by hand and posted from a shop on the coast. Open Thursday to Sunday, 11 till 6.</p>
+    </div>
+    <div><h4>Shop</h4><ul>
+      <li><a href="shop.html">All records</a></li>
+      <li><a href="shop.html?genre=Jazz">Jazz</a></li>
+      <li><a href="shop.html?genre=Electronic">Electronic</a></li>
+      <li><a href="shop.html?sort=price-asc">Cheapest first</a></li>
+    </ul></div>
+    <div><h4>Orders</h4><ul>
+      <li><a href="cart.html">Your cart</a></li>
+      <li><a href="orders.html">Order history</a></li>
+      <li><a href="account.html">Account</a></li>
+    </ul></div>
+    <div><h4>Shop info</h4><ul>
+      <li>Grading: NM, VG+, VG</li>
+      <li>Returns within 14 days</li>
+      <li>Free post over £50</li>
+    </ul></div>
+  </div>
+  <div class="ftr-bot"><span>&copy; <span data-year>2026</span> Side A Records. A demo shop: no real orders are taken and no card is charged.</span><span>Made in Cairo</span></div>
+</div></footer>
+<div data-toast role="status" aria-live="polite"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+
+(function () {
+  var id = new URLSearchParams(location.search).get('id');
+  var r = window.RECORDS.filter(function (x) { return x.id === id; })[0];
+  var p = document.getElementById('p');
+  if (!r) {
+    p.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><h2>That record is not in the racks</h2>' +
+      '<p class="small muted" style="margin:10px 0 18px">It may have sold, or the link may be old.</p>' +
+      '<a class="btn" href="shop.html">Back to all records</a></div>';
+    return;
+  }
+  document.title = r.title + ' by ' + r.artist + ' · Side A Records';
+  document.getElementById('crumb').textContent = r.title;
+  var out = r.stock === 0;
+  p.innerHTML =
+    '<div class="cover">' + window.sleeve(r) + (out ? '<span class="badge out">Sold out</span>' : '') + '</div>' +
+    '<div class="p-head">' +
+      '<span class="tiny">' + esc(r.genre) + ' &middot; ' + r.label + '</span>' +
+      '<h1 style="font-size:clamp(1.9rem,4.6vw,2.9rem);margin-top:8px">' + esc(r.title) + '</h1>' +
+      '<p class="muted" style="margin:6px 0 0;font-weight:600">' + esc(r.artist) + ', ' + r.year + '</p>' +
+      '<div class="p-price"><strong>' + Store.money(r.price) + '</strong><span class="cond">' + esc(r.condition) + '</span>' +
+        (out ? '<span class="small" style="color:var(--accent);font-weight:600">No copies left</span>' :
+         r.stock === 1 ? '<span class="small muted">Last copy in the shop</span>' : '<span class="small muted">' + r.stock + ' copies</span>') + '</div>' +
+      '<p class="muted small" style="margin:12px 0 0;max-width:46ch">' + esc(r.note) + '</p>' +
+      '<dl class="facts">' +
+        '<div><dt>Label</dt><dd>' + esc(r.label) + '</dd></div>' +
+        '<div><dt>Released</dt><dd>' + r.year + '</dd></div>' +
+        '<div><dt>Genre</dt><dd>' + esc(r.genre) + '</dd></div>' +
+        '<div><dt>Grade</dt><dd>' + esc(r.condition) + ' &middot; sleeve and disc</dd></div>' +
+      '</dl>' +
+      '<div class="buybar">' +
+        '<div class="qty"><button type="button" data-dec aria-label="One fewer">&minus;</button><span id="qty">1</span>' +
+          '<button type="button" data-inc aria-label="One more">+</button></div>' +
+        '<button class="btn btn-accent" id="add" type="button"' + (out ? ' disabled' : '') + '>' +
+          (out ? 'Sold out' : 'Add to cart &middot; ' + Store.money(r.price)) + '</button>' +
+        '<a class="btn btn-ghost" href="cart.html">Go to cart</a>' +
+      '</div>' +
+      '<p class="hint">Posted in a card mailer with the record outside the sleeve. Free over &pound;50.</p>' +
+      '<h3 style="margin:22px 0 0">Tracklist</h3>' +
+      '<ol class="tracks">' + r.tracks.map(function (t, i) {
+        return '<li><i>' + (i + 1) + '</i><span>' + esc(t) + '</span></li>';
+      }).join('') + '</ol>' +
+    '</div>';
+
+  var qty = 1, qtyEl = document.getElementById('qty');
+  p.querySelector('[data-inc]').addEventListener('click', function () { qty = Math.min(qty + 1, r.stock || 1); qtyEl.textContent = qty; });
+  p.querySelector('[data-dec]').addEventListener('click', function () { qty = Math.max(1, qty - 1); qtyEl.textContent = qty; });
+  var add = document.getElementById('add');
+  if (add) add.addEventListener('click', function () { Store.add(r.id, qty); });
+
+  var others = window.RECORDS.filter(function (x) { return x.id !== r.id; })
+    .sort(function (a, b) { return (a.genre === r.genre ? 0 : 1) - (b.genre === r.genre ? 0 : 1) || a.price - b.price; })
+    .slice(0, 4);
+  document.getElementById('related').innerHTML = others.map(window.recordCard).join('');
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account &middot; Side A Records</title>
+<meta name="description" content="Sign in to see your orders and saved delivery address.">
+<meta name="theme-color" content="#f4efe6">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap hdr-in">
+  <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Side A Records</a>
+  <nav class="nav" id="nav" data-nav aria-label="Main"><a href="shop.html">Shop</a><a href="orders.html">Orders</a><a href="account.html" aria-current="page">Account</a></nav>
+  <button class="menu-btn" data-menu aria-expanded="false" aria-controls="nav">Menu</button>
+  <a class="cart-link" href="cart.html">Cart <span data-cart-count>0</span></a>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <div class="crumbs"><a href="index.html">Home</a><span>/</span><span>Account</span></div>
+  <div id="app"></div>
+</div>
+
+</main>
+<footer class="ftr"><div class="wrap">
+  <div class="ftr-grid">
+    <div>
+      <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Side A Records</a>
+      <p class="small muted" style="margin-top:12px;max-width:32ch">Second-hand records, graded by hand and posted from a shop on the coast. Open Thursday to Sunday, 11 till 6.</p>
+    </div>
+    <div><h4>Shop</h4><ul>
+      <li><a href="shop.html">All records</a></li>
+      <li><a href="shop.html?genre=Jazz">Jazz</a></li>
+      <li><a href="shop.html?genre=Electronic">Electronic</a></li>
+      <li><a href="shop.html?sort=price-asc">Cheapest first</a></li>
+    </ul></div>
+    <div><h4>Orders</h4><ul>
+      <li><a href="cart.html">Your cart</a></li>
+      <li><a href="orders.html">Order history</a></li>
+      <li><a href="account.html">Account</a></li>
+    </ul></div>
+    <div><h4>Shop info</h4><ul>
+      <li>Grading: NM, VG+, VG</li>
+      <li>Returns within 14 days</li>
+      <li>Free post over £50</li>
+    </ul></div>
+  </div>
+  <div class="ftr-bot"><span>&copy; <span data-year>2026</span> Side A Records. A demo shop: no real orders are taken and no card is charged.</span><span>Made in Cairo</span></div>
+</div></footer>
+<div data-toast role="status" aria-live="polite"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+
+(function () {
+  var app = document.getElementById('app');
+
+  function signedIn(u) {
+    var orders = Store.orders();
+    var last = orders[0];
+    app.innerHTML =
+      '<div class="page" style="padding-top:clamp(16px,3vw,28px)">' +
+        '<div>' +
+          '<span class="tiny">Account</span>' +
+          '<h1 style="font-size:clamp(1.9rem,4.4vw,2.7rem);margin:10px 0 6px">Hello, ' + esc(u.name || u.email.split('@')[0]) + '</h1>' +
+          '<p class="muted small" style="margin:0 0 22px">You are signed in as ' + esc(u.email) + '.</p>' +
+          '<div class="panel"><div class="panel-h"><h2 style="font-size:1.15rem">Recent orders</h2>' +
+            '<a class="small link" href="orders.html">All orders</a></div>' +
+            (orders.length ? orders.slice(0, 3).map(function (o) {
+              return '<div class="order-line" style="padding:9px 0;border-bottom:1px solid var(--line)">' +
+                '<span><b>' + o.id + '</b> <span class="muted small">' + new Date(o.placed).toLocaleDateString('en-GB') + '</span></span>' +
+                '<span>' + Store.money(o.totals.total) + '</span></div>';
+            }).join('') : '<p class="small muted" style="margin:0">No orders yet. <a class="link" href="shop.html">Have a look in the racks</a>.</p>') +
+          '</div>' +
+          '<div class="panel"><div class="panel-h"><h2 style="font-size:1.15rem">Delivery address</h2></div>' +
+            (last ? '<p class="small" style="margin:0">' + esc(last.details.name) + '<br>' + esc(last.details.addr1) +
+              (last.details.addr2 ? '<br>' + esc(last.details.addr2) : '') + '<br>' + esc(last.details.city) + ' ' + esc(last.details.postcode) +
+              '<br>' + esc(last.details.country) + '</p><p class="hint">Used for your most recent order.</p>'
+              : '<p class="small muted" style="margin:0">No address saved yet. We use the one you enter at checkout.</p>') +
+          '</div>' +
+        '</div>' +
+        '<aside><div class="panel">' +
+          '<div class="panel-h"><h2 style="font-size:1.15rem">Details</h2></div>' +
+          '<dl class="facts" style="grid-template-columns:1fr;margin:0"><div><dt>Name</dt><dd>' + esc(u.name || '—') + '</dd></div>' +
+          '<div><dt>Email</dt><dd style="word-break:break-all">' + esc(u.email) + '</dd></div></dl>' +
+          '<button class="btn btn-ghost btn-wide" type="button" id="out" style="margin-top:16px">Sign out</button>' +
+          '<p class="hint">This account lives in this browser only. Nothing is sent to a server.</p>' +
+        '</div></aside>' +
+      '</div>';
+    document.getElementById('out').addEventListener('click', function () {
+      Store.signOut(); Store.toast('Signed out'); render();
+    });
+  }
+
+  function signedOut() {
+    app.innerHTML =
+      '<div class="page" style="padding-top:clamp(16px,3vw,28px)">' +
+        '<div>' +
+          '<span class="tiny">Account</span>' +
+          '<h1 style="font-size:clamp(1.9rem,4.4vw,2.7rem);margin:10px 0 6px">Sign in</h1>' +
+          '<p class="muted small" style="margin:0 0 22px">An account keeps your orders together. There is no password in this demo: an email is enough.</p>' +
+          '<div class="panel"><form class="form" id="in" novalidate>' +
+            '<div class="field"><label class="fl" for="aemail">Email</label>' +
+              '<input id="aemail" type="email" autocomplete="email" placeholder="you@example.com">' +
+              '<p class="err">That email does not look right.</p></div>' +
+            '<div class="field"><label class="fl" for="aname">Name <span class="muted">(optional)</span></label>' +
+              '<input id="aname" autocomplete="name" placeholder="What should we call you?"></div>' +
+            '<button class="btn btn-accent" type="submit">Sign in</button>' +
+          '</form></div>' +
+        '</div>' +
+        '<aside><div class="panel">' +
+          '<div class="panel-h"><h2 style="font-size:1.15rem">Why sign in</h2></div>' +
+          '<ul class="small muted" style="margin:0;padding-left:18px;display:grid;gap:9px">' +
+            '<li>Your order history in one place, with what you paid.</li>' +
+            '<li>Your delivery address filled in at checkout.</li>' +
+            '<li>First look at the Thursday drop.</li>' +
+          '</ul>' +
+          '<p class="hint">No password, no marketing email. The account stays in this browser.</p>' +
+        '</div></aside>' +
+      '</div>';
+    document.getElementById('in').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = document.getElementById('aemail'), name = document.getElementById('aname');
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
+      email.closest('.field').classList.toggle('bad', !ok);
+      if (!ok) { email.focus(); return; }
+      Store.signIn(email.value.trim(), name.value.trim());
+      Store.toast('Signed in');
+      render();
+    });
+  }
+
+  function render() { var u = Store.user(); if (u) signedIn(u); else signedOut(); }
+  render();
+})();
+
+</script>
+</body>
+</html>

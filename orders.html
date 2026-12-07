@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your orders &middot; Side A Records</title>
+<meta name="description" content="Order history: every record you have bought, with totals and delivery details.">
+<meta name="theme-color" content="#f4efe6">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap hdr-in">
+  <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Side A Records</a>
+  <nav class="nav" id="nav" data-nav aria-label="Main"><a href="shop.html">Shop</a><a href="orders.html" aria-current="page">Orders</a><a href="account.html">Account</a></nav>
+  <button class="menu-btn" data-menu aria-expanded="false" aria-controls="nav">Menu</button>
+  <a class="cart-link" href="cart.html">Cart <span data-cart-count>0</span></a>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <div class="crumbs"><a href="account.html">Account</a><span>/</span><span>Orders</span></div>
+  <h1 style="font-size:clamp(1.9rem,4.4vw,2.7rem);margin:14px 0 8px">Your orders</h1>
+  <p class="muted small" style="margin:0 0 22px;max-width:54ch">Everything you have ordered from the shop, kept in this browser. Open an order to see what was in it.</p>
+  <div id="success"></div>
+  <div id="list"></div>
+  <div class="empty-state" id="empty" hidden>
+    <h2 style="font-size:1.5rem">No orders yet</h2>
+    <p class="small muted" style="margin:10px 0 18px">When you place one it will show up here, with the records and the total.</p>
+    <a class="btn" href="shop.html">Browse records</a>
+  </div>
+</div>
+
+</main>
+<footer class="ftr"><div class="wrap">
+  <div class="ftr-grid">
+    <div>
+      <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Side A Records</a>
+      <p class="small muted" style="margin-top:12px;max-width:32ch">Second-hand records, graded by hand and posted from a shop on the coast. Open Thursday to Sunday, 11 till 6.</p>
+    </div>
+    <div><h4>Shop</h4><ul>
+      <li><a href="shop.html">All records</a></li>
+      <li><a href="shop.html?genre=Jazz">Jazz</a></li>
+      <li><a href="shop.html?genre=Electronic">Electronic</a></li>
+      <li><a href="shop.html?sort=price-asc">Cheapest first</a></li>
+    </ul></div>
+    <div><h4>Orders</h4><ul>
+      <li><a href="cart.html">Your cart</a></li>
+      <li><a href="orders.html">Order history</a></li>
+      <li><a href="account.html">Account</a></li>
+    </ul></div>
+    <div><h4>Shop info</h4><ul>
+      <li>Grading: NM, VG+, VG</li>
+      <li>Returns within 14 days</li>
+      <li>Free post over £50</li>
+    </ul></div>
+  </div>
+  <div class="ftr-bot"><span>&copy; <span data-year>2026</span> Side A Records. A demo shop: no real orders are taken and no card is charged.</span><span>Made in Cairo</span></div>
+</div></footer>
+<div data-toast role="status" aria-live="polite"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+
+(function () {
+  var list = document.getElementById('list'), empty = document.getElementById('empty'),
+      success = document.getElementById('success');
+  var orders = Store.orders();
+  var newId = new URLSearchParams(location.search).get('new');
+
+  function date(iso) {
+    return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function orderCard(o, open) {
+    return '<article class="order">' +
+      '<div class="order-h"><div><div class="id">Order ' + o.id + '</div>' +
+        '<div class="small muted" style="margin-top:5px">' + date(o.placed) + ' &middot; ' + o.items.reduce(function (n, i) { return n + i.qty; }, 0) + ' records</div></div>' +
+        '<span class="pill">' + (open ? 'Just placed' : 'Packing') + '</span></div>' +
+      o.items.map(function (i) {
+        return '<div class="order-line"><span>' + i.qty + ' &times; ' + esc(i.title) + ' <span class="muted">&middot; ' + esc(i.artist) + '</span></span>' +
+          '<span>' + Store.money(i.price * i.qty) + '</span></div>';
+      }).join('') +
+      '<div class="order-line" style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-weight:600">' +
+        '<span>Total' + (o.totals.shipping === 0 ? ' (post free)' : ' with postage') + '</span><span>' + Store.money(o.totals.total) + '</span></div>' +
+      '<div class="small muted" style="margin-top:12px">Going to ' + esc(o.details.name) + ', ' + esc(o.details.addr1) +
+        (o.details.addr2 ? ', ' + esc(o.details.addr2) : '') + ', ' + esc(o.details.city) + ' ' + esc(o.details.postcode) + ', ' + esc(o.details.country) + '.' +
+        (o.details.pay === 'collect' ? ' Paying in the shop, held for 7 days.' : ' Paid by card.') + '</div>' +
+      '</article>';
+  }
+
+  if (newId) {
+    var o = Store.order(newId);
+    if (o) {
+      success.innerHTML = '<div class="panel" style="margin-bottom:24px;border-color:var(--ink)">' +
+        '<div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">' +
+        '<div class="tick" style="width:44px;height:44px;font-size:1.1rem;background:var(--good);color:#fff;border-radius:50%;display:grid;place-items:center;flex:none">&#10003;</div>' +
+        '<div style="flex:1;min-width:240px"><h2 style="font-size:1.35rem">Order ' + o.id + ' is in</h2>' +
+        '<p class="small muted" style="margin:8px 0 0">A confirmation would normally go to ' + esc(o.details.email) + '. ' +
+        'We pack on the next open day, Thursday to Sunday, and post standard 2 to 4 working days after that.</p>' +
+        '<p class="small" style="margin:12px 0 0"><a class="link" href="shop.html">Keep browsing the racks</a></p></div></div></div>';
+    }
+  }
+
+  empty.hidden = orders.length > 0;
+  list.innerHTML = orders.map(function (o) { return orderCard(o, o.id === newId); }).join('');
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your cart &middot; Side A Records</title>
+<meta name="description" content="Review the records in your cart, apply a discount code and check out.">
+<meta name="theme-color" content="#f4efe6">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap hdr-in">
+  <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Side A Records</a>
+  <nav class="nav" id="nav" data-nav aria-label="Main"><a href="shop.html" aria-current="page">Shop</a><a href="orders.html">Orders</a><a href="account.html">Account</a></nav>
+  <button class="menu-btn" data-menu aria-expanded="false" aria-controls="nav">Menu</button>
+  <a class="cart-link" href="cart.html">Cart <span data-cart-count>0</span></a>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <div class="crumbs"><a href="shop.html">Records</a><span>/</span><span>Cart</span></div>
+  <div class="page">
+    <div>
+      <h1 style="font-size:clamp(1.9rem,4.4vw,2.7rem);margin:14px 0 6px">Your cart</h1>
+      <p class="muted small" id="summary-line" style="margin:0 0 18px">One moment&hellip;</p>
+      <div class="panel" id="items"></div>
+      <div class="empty-state" id="empty" hidden>
+        <h2 style="font-size:1.5rem">Nothing in the cart yet</h2>
+        <p class="small muted" style="margin:10px 0 18px">Twelve records are waiting in the racks.</p>
+        <a class="btn" href="shop.html">Browse records</a>
+      </div>
+      <p class="small muted" style="margin-top:16px"><a class="link" href="shop.html">&larr; Keep browsing</a></p>
+    </div>
+    <aside>
+      <div class="panel">
+        <div class="panel-h"><h2 style="font-size:1.15rem">Order total</h2></div>
+        <div class="totals" id="totals"></div>
+        <form class="form" id="disc" style="margin-top:16px;grid-template-columns:1fr auto;align-items:end">
+          <div class="field"><label class="fl" for="code">Discount code</label>
+            <input id="code" name="code" placeholder="SIDEA10" autocomplete="off" spellcheck="false"></div>
+          <button class="btn btn-ghost" type="submit">Apply</button>
+        </form>
+        <p class="hint" id="disc-msg">Try <b>SIDEA10</b> for 10% off, or <b>FIRSTPRESS</b> for 15%.</p>
+        <a class="btn btn-accent btn-wide" id="checkout" href="checkout.html" style="margin-top:16px">Checkout</a>
+        <p class="hint">Free post over &pound;50. Returns within 14 days.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+<footer class="ftr"><div class="wrap">
+  <div class="ftr-grid">
+    <div>
+      <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Side A Records</a>
+      <p class="small muted" style="margin-top:12px;max-width:32ch">Second-hand records, graded by hand and posted from a shop on the coast. Open Thursday to Sunday, 11 till 6.</p>
+    </div>
+    <div><h4>Shop</h4><ul>
+      <li><a href="shop.html">All records</a></li>
+      <li><a href="shop.html?genre=Jazz">Jazz</a></li>
+      <li><a href="shop.html?genre=Electronic">Electronic</a></li>
+      <li><a href="shop.html?sort=price-asc">Cheapest first</a></li>
+    </ul></div>
+    <div><h4>Orders</h4><ul>
+      <li><a href="cart.html">Your cart</a></li>
+      <li><a href="orders.html">Order history</a></li>
+      <li><a href="account.html">Account</a></li>
+    </ul></div>
+    <div><h4>Shop info</h4><ul>
+      <li>Grading: NM, VG+, VG</li>
+      <li>Returns within 14 days</li>
+      <li>Free post over £50</li>
+    </ul></div>
+  </div>
+  <div class="ftr-bot"><span>&copy; <span data-year>2026</span> Side A Records. A demo shop: no real orders are taken and no card is charged.</span><span>Made in Cairo</span></div>
+</div></footer>
+<div data-toast role="status" aria-live="polite"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+
+(function () {
+  var items = document.getElementById('items'), empty = document.getElementById('empty'),
+      totals = document.getElementById('totals'), line = document.getElementById('summary-line'),
+      checkout = document.getElementById('checkout'), msg = document.getElementById('disc-msg');
+
+  function draw() {
+    var lines = Store.lines(), t = Store.totals(), n = Store.count();
+    empty.hidden = lines.length > 0;
+    items.hidden = lines.length === 0;
+    line.textContent = n === 0 ? 'Nothing here yet.' : n + (n === 1 ? ' record' : ' records') + ' in the cart.';
+    items.innerHTML = lines.map(function (l) {
+      var r = l.record;
+      return '<div class="row">' +
+        '<a class="thumb cover" href="product.html?id=' + r.id + '" aria-hidden="true" tabindex="-1">' + window.sleeve(r) + '</a>' +
+        '<div><div class="t"><a href="product.html?id=' + r.id + '">' + esc(r.title) + '</a></div>' +
+          '<div class="a">' + esc(r.artist) + ' &middot; ' + r.condition + '</div>' +
+          '<div class="ctl"><div class="qty">' +
+            '<button type="button" data-q="' + r.id + '" data-d="-1" aria-label="One fewer">&minus;</button>' +
+            '<span>' + l.qty + '</span>' +
+            '<button type="button" data-q="' + r.id + '" data-d="1" aria-label="One more">+</button>' +
+          '</div><button class="rm" type="button" data-rm="' + r.id + '">Remove</button></div></div>' +
+        '<div class="right"><span class="price">' + Store.money(l.line) + '</span>' +
+          '<span class="small muted">' + Store.money(r.price) + ' each</span></div>' +
+        '</div>';
+    }).join('');
+    totals.innerHTML =
+      '<div><span>Subtotal</span><span>' + Store.money(t.subtotal) + '</span></div>' +
+      (t.discount ? '<div class="save"><span>Discount (' + t.code + ')</span><span>&minus;' + Store.money(t.discount) + '</span></div>' : '') +
+      '<div><span>Postage</span><span>' + (t.shipping === 0 ? (t.subtotal ? 'Free' : '&mdash;') : Store.money(t.shipping)) + '</span></div>' +
+      '<div class="grand"><span>Total</span><span>' + Store.money(t.total) + '</span></div>';
+    checkout.style.opacity = lines.length === 0 ? .45 : 1;
+    msg.innerHTML = t.code
+      ? '<b>' + t.code + '</b> applied. <button class="rm" type="button" id="rmcode">Remove</button>'
+      : 'Try <b>SIDEA10</b> for 10% off, or <b>FIRSTPRESS</b> for 15%.';
+  }
+
+  items.addEventListener('click', function (e) {
+    var q = e.target.closest('[data-q]'), rm = e.target.closest('[data-rm]');
+    if (q) Store.setQty(q.dataset.q, (Store.cart()[q.dataset.q] || 0) + Number(q.dataset.d));
+    if (rm) Store.remove(rm.dataset.rm);
+  });
+  document.addEventListener('cart:change', draw);
+  document.getElementById('disc').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = document.getElementById('code').value, ok = Store.setDiscount(v);
+    if (!ok && v.trim()) msg.innerHTML = 'That code is not one of ours. Try <b>SIDEA10</b>.';
+    else draw();
+  });
+  msg.addEventListener('click', function (e) {
+    if (e.target.id === 'rmcode') { Store.setDiscount(''); draw(); }
+  });
+  checkout.addEventListener('click', function (e) {
+    if (Store.count() === 0) { e.preventDefault(); Store.toast('The cart is empty'); }
+  });
+  draw();
+})();
+
+</script>
+</body>
+</html>

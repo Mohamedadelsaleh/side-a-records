@@ -13,9 +13,12 @@
     return n;
   }
 
+  /* four to a page on a desktop grid; fewer only when the screen cannot hold
+     four legibly. The last page keeps the same card size and spreads across the
+     full width instead of clustering left. */
   function pagesPerView() {
     var w = window.innerWidth;
-    if (w >= 1180) return 3;
+    if (w >= 1180) return 4;
     if (w >= 760) return 2;
     return 1;
   }
@@ -122,6 +125,10 @@
         if (state.page >= pages) state.page = pages - 1;
         var slice = state.cards.slice(state.page * per, state.page * per + per);
         var grid = el("div", "ws-grid");
+        if (slice.length < per) {
+          grid.className = "ws-grid is-partial";
+          grid.style.setProperty("--ws-per", per);
+        }
         slice.forEach(function (c) { grid.appendChild(c); });
         track.appendChild(grid);
         track.hidden = false;

@@ -258,3 +258,14 @@ main{flex:1}
 .ws-band .ws-title{font-family:"Archivo",system-ui,sans-serif;font-weight:800;text-transform:none}
 .ws-band .ws-shot{box-shadow:var(--shadow)}
 .ws-band .ws-page.is-current{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ---- click feedback: a nav click shows progress immediately ---- */
+.nav-progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:99;pointer-events:none;opacity:0;transition:opacity .12s ease}
+.nav-progress[data-active="true"]{opacity:1}
+.nav-progress__bar{display:block;height:100%;width:36%;background:var(--accent);border-radius:0 999px 999px 0;transform:translateX(-100%);animation:nav-run 1.1s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes nav-run{0%{transform:translateX(-100%)}55%{transform:translateX(170%)}100%{transform:translateX(300%)}}
+html[data-nav-pending="true"]{cursor:progress}
+a[data-nav-pending="true"]{opacity:.6;cursor:progress}
+a[data-nav-pending="true"]::after{content:"";display:inline-block;width:.6em;height:.6em;margin-left:.4em;border-radius:999px;border:2px solid currentColor;border-top-color:transparent;vertical-align:-.05em;animation:nav-spin .7s linear infinite}
+@keyframes nav-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.nav-progress__bar{animation-duration:2.6s}a[data-nav-pending="true"]::after{animation-duration:1.8s}}
